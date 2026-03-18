@@ -1,0 +1,38 @@
+{
+  "name": "book-manager",
+  "version": "1.0.0",
+  "description": "基于钉钉 AI 表格的图书管理系统技能。支持通过自然语言（语音转文字或文字输入）录入图书、处理借阅/归还、查询图书信息、生成统计报表。自动处理字段映射、借阅编号生成、库存联动更新等业务逻辑。",
+  "keywords": [
+    "book",
+    "library",
+    "management",
+    "dingtalk",
+    "ai-table",
+    "mcp",
+    "图书管理",
+    "借阅"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "mcporter": ">=0.7.0"
+  },
+  "clawhub": {
+    "requiresBinaries": [
+      "mcporter",
+      "python3"
+    ],
+    "requiredEnv": [
+      "DINGTALK_MCP_URL"
+    ]
+  },
+  "scripts": {
+    "report:inventory": "python3 scripts/generate_report.py inventory",
+    "report:borrowing": "python3 scripts/generate_report.py borrowing",
+    "report:overdue": "python3 scripts/generate_report.py overdue",
+    "report:category": "python3 scripts/generate_report.py category"
+  }
+}

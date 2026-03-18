@@ -1,0 +1,111 @@
+{
+  "base": {
+    "baseId": "R1zknDm0WR6XzZ4Lt2RoxOnZWBQEx5rG",
+    "name": "图书管理系统",
+    "url": "https://docs.dingtalk.com/i/nodes/R1zknDm0WR6XzZ4Lt2RoxOnZWBQEx5rG"
+  },
+  "tables": {
+    "books": {
+      "name": "图书信息",
+      "tableId": "KFn7zgt",
+      "fields": {
+        "title": { "fieldId": "T3xoOhJ", "type": "primaryDoc", "name": "书名" },
+        "author": { "fieldId": "aidgASc", "type": "text", "name": "作者" },
+        "isbn": { "fieldId": "tkjWXaj", "type": "text", "name": "ISBN" },
+        "publisher": { "fieldId": "0fkjcLH", "type": "text", "name": "出版社" },
+        "publishDate": { "fieldId": "Qeh5kxM", "type": "date", "name": "出版日期" },
+        "category": {
+          "fieldId": "nd7rnVP",
+          "type": "singleSelect",
+          "name": "分类",
+          "options": ["文学", "科技", "历史", "哲学", "经济", "教育", "艺术", "计算机"]
+        },
+        "price": { "fieldId": "knzcIRL", "type": "currency", "name": "价格", "currency": "CNY" },
+        "stock": { "fieldId": "PckpD6F", "type": "number", "name": "库存数量" },
+        "borrowed": { "fieldId": "3NznE4t", "type": "number", "name": "借出数量" },
+        "location": {
+          "fieldId": "VXIywhL",
+          "type": "singleSelect",
+          "name": "馆藏位置",
+          "options": ["A区-文学", "B区-科技", "C区-历史哲学", "D区-经济管理", "E区-综合"]
+        },
+        "status": {
+          "fieldId": "a9oPyb1",
+          "type": "singleSelect",
+          "name": "状态",
+          "options": ["在馆", "借出中", "采购中", "下架"]
+        },
+        "rating": { "fieldId": "r4AJPvg", "type": "rating", "name": "评分", "max": 5 },
+        "remark": { "fieldId": "u1EGPV3", "type": "text", "name": "备注" }
+      }
+    },
+    "borrowRecords": {
+      "name": "借阅记录",
+      "tableId": "bhJ2Jd5",
+      "fields": {
+        "borrowId": { "fieldId": "SOdezIc", "type": "primaryDoc", "name": "借阅编号" },
+        "bookTitle": { "fieldId": "dZL1Mg9", "type": "text", "name": "书名" },
+        "borrower": { "fieldId": "LljsCBM", "type": "text", "name": "借阅人" },
+        "phone": { "fieldId": "gM5NAKc", "type": "telephone", "name": "联系电话" },
+        "borrowDate": { "fieldId": "wQYXcPk", "type": "date", "name": "借阅日期" },
+        "dueDate": { "fieldId": "qVtr1sw", "type": "date", "name": "应还日期" },
+        "returnDate": { "fieldId": "BEROE5Y", "type": "date", "name": "实际归还日期" },
+        "borrowStatus": {
+          "fieldId": "sorcdzA",
+          "type": "singleSelect",
+          "name": "借阅状态",
+          "options": ["借阅中", "已归还", "逾期未还", "已续借"]
+        },
+        "remark": { "fieldId": "547A4d8", "type": "text", "name": "备注" },
+        "operator": { "fieldId": "yhnKpre", "type": "text", "name": "操作人" }
+      }
+    },
+    "users": {
+      "name": "用户管理",
+      "tableId": "nhTfxb4",
+      "fields": {
+        "name": { "fieldId": "Fu2uyuA", "type": "text", "name": "姓名" },
+        "role": {
+          "fieldId": "xehnxT7",
+          "type": "singleSelect",
+          "name": "角色",
+          "options": ["管理员", "主管", "普通用户"]
+        },
+        "department": { "fieldId": "j1e4bAM", "type": "text", "name": "部门" },
+        "phone": { "fieldId": "VAzZBN2", "type": "telephone", "name": "联系电话" },
+        "status": {
+          "fieldId": "LzNXxd0",
+          "type": "singleSelect",
+          "name": "状态",
+          "options": ["启用", "禁用"]
+        }
+      }
+    }
+  },
+  "businessRules": {
+    "defaultBorrowDays": 30,
+    "borrowIdPrefix": "BRW",
+    "borrowIdFormat": "BRW-{YYYY}-{NNN}",
+    "maxBorrowPerPerson": 5
+  },
+  "categorySynonyms": {
+    "文学": ["文学", "小说", "散文", "诗歌", "名著", "文艺"],
+    "科技": ["科技", "科学", "科普", "科幻"],
+    "历史": ["历史", "史书"],
+    "哲学": ["哲学", "思想", "逻辑"],
+    "经济": ["经济", "金融", "管理", "商业", "经管"],
+    "教育": ["教育", "教材", "教辅", "教学"],
+    "艺术": ["艺术", "美术", "音乐", "设计"],
+    "计算机": ["计算机", "IT", "编程", "软件", "代码", "算法", "程序"]
+  },
+  "categoryToLocation": {
+    "文学": "A区-文学",
+    "科技": "B区-科技",
+    "计算机": "B区-科技",
+    "历史": "C区-历史哲学",
+    "哲学": "C区-历史哲学",
+    "经济": "D区-经济管理",
+    "教育": "E区-综合",
+    "艺术": "E区-综合"
+  }
+}
